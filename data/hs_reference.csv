@@ -1,0 +1,108 @@
+hs_code,description,keywords,duty_rate
+0901.11,Coffee not roasted not decaffeinated,green coffee beans raw,0.05
+0901.21,Coffee roasted not decaffeinated,roasted coffee beans ground,0.05
+0902.30,Black tea fermented in packages not exceeding 3 kg,tea black packets,0.10
+0904.11,Pepper neither crushed nor ground,black pepper whole spice,0.10
+0909.31,Cumin seeds neither crushed nor ground,cumin jeera seeds spice,0.10
+1006.30,Semi-milled or wholly milled rice,rice basmati milled,0.15
+1701.99,Cane or beet sugar refined,sugar refined white,0.15
+2008.11,Groundnuts prepared or preserved,peanuts roasted salted,0.15
+2106.90,Food preparations not elsewhere specified,food supplement preparation,0.15
+2202.10,Waters including mineral waters with added sugar,soft drink soda beverage,0.20
+2208.30,Whiskies,whisky whiskey spirits,0.25
+3004.90,Medicaments packaged for retail sale,medicine tablets pharmaceutical drugs,0.00
+3304.99,Beauty or make-up preparations,cosmetics cream skincare,0.10
+3401.11,Soap for toilet use,soap bars toilet,0.10
+3923.30,Carboys bottles flasks of plastics,plastic bottles pet containers,0.05
+3926.90,Other articles of plastics,plastic parts articles,0.05
+4011.10,New pneumatic tyres for motor cars,tyres tires car rubber,0.10
+4202.12,Trunks suitcases with outer surface of plastics or textiles,suitcase luggage trolley bag,0.15
+4202.21,Handbags with outer surface of leather,handbag leather purse,0.15
+4407.11,Wood sawn lengthwise of pine,timber lumber pine sawn,0.00
+4819.10,Cartons boxes of corrugated paper,carton box corrugated packaging,0.05
+4901.99,Printed books brochures,books printed brochures,0.00
+5201.00,Cotton not carded or combed,raw cotton fibre bales,0.00
+5208.52,Woven fabrics of cotton printed,cotton fabric woven printed,0.10
+6109.10,T-shirts singlets of cotton knitted,t-shirt tshirt tee cotton knitted,0.15
+6110.20,Jerseys pullovers of cotton knitted,sweater pullover jumper cotton,0.15
+6203.42,Mens trousers of cotton,men trousers jeans denim cotton,0.15
+6204.62,Womens trousers of cotton,women trousers pants cotton,0.15
+6205.20,Mens shirts of cotton,shirt shirts cotton men,0.15
+6302.60,Toilet and kitchen linen of terry cotton,towels terry cotton,0.12
+6402.99,Footwear with outer soles and uppers of rubber or plastics,shoes footwear sneakers rubber,0.15
+6403.99,Footwear with uppers of leather,shoes footwear leather boots,0.15
+6404.11,Sports footwear with textile uppers,sports shoes trainers running,0.15
+6802.93,Worked granite monumental or building stone,granite slabs stone,0.05
+6907.21,Ceramic tiles,ceramic tiles flooring,0.08
+6911.10,Tableware and kitchenware of porcelain,porcelain plates crockery dinnerware,0.08
+7013.37,Drinking glasses other than glass-ceramics,glasses drinking glassware,0.08
+7113.19,Jewellery of precious metal other than silver,jewellery gold necklace rings,0.10
+7208.51,Flat-rolled iron or non-alloy steel plates,steel plates hot rolled,0.05
+7306.30,Welded tubes and pipes of iron or steel,steel pipes tubes welded,0.05
+7318.15,Threaded screws and bolts of iron or steel,bolts screws fasteners steel,0.05
+7323.93,Table kitchen or household articles of stainless steel,stainless steel cookware pots pans kitchen,0.08
+7408.11,Copper wire refined,copper wire,0.03
+7606.12,Aluminium alloy plates sheets,aluminium aluminum sheets plates,0.05
+8201.40,Axes bill hooks hand tools,axe hand tools,0.05
+8207.50,Tools for drilling,drill bits tools,0.03
+8302.42,Base metal mountings fittings for furniture,brackets mounts fittings hardware,0.03
+8407.34,Spark-ignition engines over 1000 cc,petrol engine car engine,0.03
+8413.70,Centrifugal pumps,pump pumps centrifugal water,0.02
+8414.51,Table floor wall fans with motor not over 125 W,fan fans electric table,0.05
+8415.10,Air conditioning machines window or wall type,air conditioner ac split,0.10
+8418.10,Combined refrigerator-freezers,refrigerator fridge freezer,0.08
+8421.21,Machinery for filtering or purifying water,water purifier filter ro,0.05
+8443.32,Printers connectable to a computer,printer printers laser inkjet,0.00
+8450.11,Fully-automatic washing machines,washing machine laundry,0.08
+8457.10,Machining centres for working metal,cnc machining centre center 5-axis,0.02
+8471.30,Portable computers under 10 kg,laptop notebook computer portable,0.00
+8471.50,Processing units for computers,server computer workstation,0.00
+8471.70,Storage units for computers,hard drive ssd storage,0.00
+8473.30,Parts and accessories of computers,computer parts accessories,0.00
+8479.50,Industrial robots not elsewhere specified,industrial robot robotic arm robot arms,0.00
+8479.89,Machines with individual functions nes,machine automatic equipment,0.02
+8481.80,Taps cocks valves,valves valve taps industrial,0.02
+8482.10,Ball bearings,bearings ball bearing,0.03
+8501.10,Electric motors of an output not exceeding 37.5 W,small electric motors micro,0.03
+8501.52,AC multi-phase motors output 750 W to 75 kW,electric motors ac industrial,0.03
+8504.40,Static converters,inverter power supply converter charger,0.02
+8507.60,Lithium-ion accumulators,lithium battery batteries li-ion,0.03
+8509.40,Food grinders mixers and juice extractors,mixer grinder blender juicer,0.08
+8516.71,Coffee or tea makers electro-thermic,coffee machine espresso maker,0.05
+8516.50,Microwave ovens,microwave oven,0.05
+8517.13,Smartphones,smartphone mobile phone cell phones,0.00
+8517.62,Machines for reception conversion transmission of data,router switch wireless transmitter modem,0.00
+8518.30,Headphones and earphones,headphones earphones headset earbuds,0.03
+8523.51,Solid-state non-volatile storage devices,usb flash memory card,0.00
+8525.89,Television cameras digital cameras,camera cameras digital cctv,0.03
+8526.10,Radar apparatus,radar,0.02
+8528.72,Television receivers colour,television tv led tv,0.10
+8536.69,Plugs and sockets,plugs sockets connectors,0.03
+8537.10,Boards panels consoles for electric control not over 1000 V,control panel plc controller controllers,0.02
+8539.52,LED lamps,led lamps bulbs lighting,0.05
+8541.43,Photovoltaic cells assembled in modules,solar panels photovoltaic modules,0.00
+8542.31,Electronic integrated circuits processors,chips processors integrated circuits semiconductors,0.00
+8544.42,Electric conductors fitted with connectors not over 1000 V,cables cable harness wires connectors,0.03
+8703.80,Vehicles with only electric motor for propulsion,electric car ev vehicle,0.10
+8708.30,Brakes and servo-brakes and parts,brake pads brakes auto parts,0.05
+8711.60,Motorcycles with electric motor,electric scooter motorcycle e-bike,0.10
+8712.00,Bicycles not motorised,bicycle bicycles cycle,0.10
+8802.20,Aeroplanes unladen weight not over 2000 kg,aircraft aeroplane plane,0.00
+9001.50,Spectacle lenses of other materials,lenses spectacle optical,0.03
+9004.10,Sunglasses,sunglasses,0.05
+9013.20,Lasers other than laser diodes,laser lasers,0.03
+9018.90,Medical surgical instruments and appliances,medical instruments surgical devices,0.00
+9022.14,X-ray apparatus for medical use,x-ray xray scanner medical,0.00
+9027.80,Instruments for physical or chemical analysis,analyser laboratory instrument spectrometer,0.00
+9102.11,Wrist-watches electrically operated with mechanical display,watches wristwatch,0.05
+9302.00,Revolvers and pistols,pistol revolver handgun,0.30
+9306.30,Cartridges and ammunition,ammunition cartridges,0.30
+9401.61,Upholstered seats with wooden frames,chairs sofa upholstered seats,0.08
+9403.30,Wooden furniture of a kind used in offices,office furniture desk wooden,0.08
+9403.60,Other wooden furniture,wooden furniture table cabinet,0.08
+9405.11,Chandeliers and ceiling lighting fittings LED,light fittings ceiling lights,0.06
+9503.00,Toys and scale models,toys toy dolls puzzles,0.05
+9506.62,Inflatable balls,football ball balls inflatable,0.05
+9506.91,Articles for general physical exercise and gymnastics,gym equipment fitness treadmill dumbbells,0.05
+9603.21,Toothbrushes,toothbrush toothbrushes,0.05
+9619.00,Sanitary towels and napkins and diapers,diapers nappies sanitary pads,0.08

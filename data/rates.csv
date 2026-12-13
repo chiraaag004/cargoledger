@@ -1,0 +1,14 @@
+origin_port,dest_port,mode,rate_basis,base_rate,currency,surcharge_baf,surcharge_thc,min_freight,transit_days
+San Francisco,Nhava Sheva,Ocean,per_container,1250,USD,150,50,500,28
+Shanghai,Los Angeles,Ocean,per_container,1800,USD,200,75,600,16
+Shanghai,Rotterdam,Ocean,per_container,2100,USD,260,90,700,32
+Shenzhen,Felixstowe,Ocean,per_container,2250,USD,270,110,700,30
+Busan,Long Beach,Ocean,per_container,1650,USD,190,80,600,14
+Singapore,Jebel Ali,Ocean,per_container,900,USD,120,60,400,10
+Rotterdam,New York,Ocean,per_container,950,EUR,100,45,400,11
+Hamburg,Nhava Sheva,Ocean,per_container,1400,EUR,160,70,500,24
+Nhava Sheva,Rotterdam,Ocean,per_container,1350,USD,170,65,500,22
+Chennai,Felixstowe,Ocean,per_container,1500,USD,180,70,550,26
+Mundra,Hamburg,Ocean,per_container,1450,USD,175,70,550,24
+Mumbai,Dubai,Air,per_kg,2.50,USD,0,20,150,1
+Delhi,Frankfurt,Air,per_kg,3.10,USD,0.40,35,200,2

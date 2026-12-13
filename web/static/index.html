@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22%3E%3Crect x=%223%22 y=%223%22 width=%2210%22 height=%2210%22 transform=%22rotate(45 8 8)%22 fill=%22%237cc49a%22/%3E%3C/svg%3E">
+<title>CargoLedger</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/style.css?v=10">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="mark" aria-hidden="true"></span>CargoLedger</div>
+  <label class="sel"><span class="sr">Shipment</span><select id="shipSel" title="Open a shipment"></select></label>
+  <button id="newBtn" class="btn primary">New shipment</button>
+  <button id="rerunBtn" class="btn ghost" title="Run the agents again on this shipment's source PDF">Re-run agents</button>
+  <div class="facts" id="facts"></div>
+  <span id="modes" class="modes"></span>
+  <label class="who" title="Your name goes into the audit trail"><span class="sr">Reviewer</span><input id="who" value="Reviewer" size="9"></label>
+  <button id="themeBtn" class="btn ghost" title="Switch light / dark theme" aria-label="Switch theme">Light</button>
+</header>
+
+<div class="strip" id="strip"></div>
+
+<div class="body">
+  <nav class="rail" id="rail">
+    <button data-v="review" class="on" title="Source document, extracted record, findings and approval"><b>✎</b><span>Review</span></button>
+    <button data-v="agents" title="What each agent did, step by step"><b>⟳</b><span>Agents</span></button>
+    <button data-v="docs" title="Generated documents, fingerprints and the Merkle tree"><b>▤</b><span>Docs</span></button>
+    <button data-v="ebl" title="The electronic Bill of Lading: who holds title, and every on-chain action"><b>⛓</b><span>eBL</span></button>
+    <button data-v="verify" title="Check any PDF against the chain; forge a copy and watch it fail"><b>✓</b><span>Verify</span></button>
+    <button data-v="chain" title="Block explorer: blocks, transactions, wallets"><b>▦</b><span>Chain</span></button>
+    <button data-v="how" title="Architecture, what is on-chain and why"><b>ⓘ</b><span>How it works</span></button>
+    <div class="key" aria-label="Colour key">
+      <i style="--k:var(--c-ai)">AI</i><i style="--k:var(--c-rule)">Rule</i><i style="--k:var(--c-chain)">Chain</i><i style="--k:var(--c-human)">You</i>
+    </div>
+  </nav>
+  <main id="main"><div class="empty">Loading…</div></main>
+</div>
+
+<dialog id="newDlg" class="dlg">
+  <form method="dialog" class="dlg-in">
+    <h2>New shipment</h2>
+    <p class="muted">Pick a demo invoice or upload your own commercial invoice / packing list (PDF, text or scanned).</p>
+    <div id="sampleList" class="samples"></div>
+    <label class="drop" id="drop"><input type="file" id="fileIn" accept="application/pdf"><span>Upload a PDF…</span></label>
+    <div class="dlg-foot"><button class="btn ghost" value="cancel">Cancel</button></div>
+  </form>
+</dialog>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script src="/static/app.js?v=10"></script>
+</body>
+</html>
