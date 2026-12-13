@@ -51,41 +51,41 @@ ready to present:
 * Rebuild them from scratch: stop the app, run `python scripts/build_demo.py`, start the app again.
 * `python scripts/build_demo.py --restore` does the same as the Restore button, from the command line.
 
-## Host it on Railway
+## Host it on Render
 
-The repo is ready for Railway's default builder (Railpack): `.python-version` pins Python 3.12, and `main.py`
-exposes the FastAPI app, so Railpack starts it with `uvicorn main:app --host 0.0.0.0 --port $PORT`. No Railway
-config file is needed.
+`render.yaml` in this folder is a Render **Blueprint**: it sets the build command, the start command
+(`uvicorn main:app --host 0.0.0.0 --port $PORT`), Python 3.12, a health check on `/healthz`, offline AI and the
+free plan.
 
-**Deploy from GitHub (recommended: every push redeploys)**
-1. Push this folder to a GitHub repository. `.gitignore` keeps `.env`, `.venv`, `runs/` and `chain_data/` out;
-   `demo/demo_snapshot.zip` goes in.
-2. On railway.com: **New Project → Deploy from GitHub repo** → choose the repository. The first build takes a
-   few minutes (it installs the Python packages).
-3. Service → **Variables**: add `DEMO_PASSWORD` (any password). Visitors then see a login box; any user name works.
-4. Service → **Settings → Networking → Generate Domain**: that is your public URL.
-5. Keep the service at **1 replica**: the chain and the shipments live in that one process.
+1. Push this folder to GitHub (`.gitignore` keeps `.env`, `.venv`, `runs/` and `chain_data/` out;
+   `demo/demo_snapshot.zip` and `render.yaml` go in).
+2. On render.com: **New → Blueprint**, connect GitHub, choose the repository, then **Apply**.
+3. When asked for `DEMO_PASSWORD`, type a password. Visitors then see a login box; any user name works.
+4. Wait for the first deploy (a few minutes: it installs the Python packages). Your URL is shown at the top of
+   the service page, like `https://cargoledger.onrender.com`.
 
-**Or deploy from your computer with the Railway CLI** (no GitHub needed), in `D:\Blockchain`:
-`npm i -g @railway/cli`, then `railway login`, `railway init`, `railway up`, and `railway domain` for the URL.
-Add `DEMO_PASSWORD` in the dashboard as above.
+Without the Blueprint, create a **Web Service** by hand: Language *Python 3*, Build Command
+`pip install -r requirements.txt`, Start Command `uvicorn main:app --host 0.0.0.0 --port $PORT`, Instance type
+*Free*, and add the environment variables `PYTHON_VERSION=3.12.8`, `LLM_MODE=offline`, `DEMO_AUTORESTORE=1`,
+`DEMO_PASSWORD=<yours>`.
 
-**How it behaves when hosted**
-* Railway's disk is reset on every deploy or restart. On start, an empty app restores the five saved demo runs
-  automatically (`DEMO_AUTORESTORE`, on by default on Railway), so each deploy starts clean for a presentation.
-  Changes made live last until the next restart.
-* AI is off by default on Railway (`LLM_MODE=offline`), so visitors cannot spend a Gemini quota. Scanned PDFs
-  need OCR, which the hosted app does not have unless you also set a `GOOGLE_API_KEY`.
-* `/healthz` answers without the password, for uptime checks.
-* To keep live changes across restarts, attach a Railway **Volume** mounted at `/data` and set
-  `CARGOLEDGER_RUNS=/data/runs` and `CARGOLEDGER_CHAIN_DIR=/data/chain_data`.
+**How it behaves on Render's free plan**
+* The service sleeps after 15 minutes without visitors and takes about a minute to wake. Open the URL early.
+* Its disk is wiped whenever it sleeps, restarts or redeploys. The app then restores the five saved demo runs by
+  itself, so it always comes back clean; anything done live lasts until the next sleep.
+* It uses about 160 MB of the free plan's 512 MB of memory.
+* AI is off (`LLM_MODE=offline`), so visitors cannot spend a Gemini quota, and scanned PDFs cannot be read there.
+* Keep it at one instance: the chain and the shipments live in that one process.
 
-| Variable | Default on Railway | Meaning |
+| Variable | Value | Meaning |
 |---|---|---|
-| `DEMO_PASSWORD` | not set | Password for every page (recommended for a public URL) |
-| `LLM_MODE` | `offline` | `auto` uses Gemini when `GOOGLE_API_KEY` is set |
+| `DEMO_PASSWORD` | your choice | Password for every page (recommended for a public URL) |
+| `LLM_MODE` | `offline` | `auto` would use Gemini when `GOOGLE_API_KEY` is set |
 | `DEMO_AUTORESTORE` | `1` | Restore the saved runs when the app starts with no shipments |
-| `MAX_UPLOAD_MB` | `15` | Largest PDF a visitor may upload |
+| `MAX_UPLOAD_MB` | `15` (default) | Largest PDF a visitor may upload |
+
+The same code also runs on Railway: it detects Railway, and `main.py` + `.python-version` let Railway's builder
+start it with no config file; add `DEMO_PASSWORD` under the service's Variables.
 
 ## Five-minute demo
 
@@ -152,7 +152,7 @@ cargoledger/tools/                 PDF reading + OCR, offline parser, HS lookup,
 cargoledger/graph.py               the two LangGraph workflows
 cargoledger/workflow.py            review, approval, amendment, eBL actions, verification, forgery demo
 web/server.py, web/static/         FastAPI + the single-page reviewer UI
-main.py, .python-version           entry point and Python version for hosting (Railway)
+main.py, render.yaml, .python-version   entry point and hosting config (Render; Railway also works)
 data/                              HS reference table, rate sheet, port aliases, demo screening lists
 samples/                           demo invoices (scripts/make_samples.py regenerates them)
 tests/                             pytest suite

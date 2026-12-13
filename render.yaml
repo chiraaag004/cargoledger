@@ -1,0 +1,20 @@
+# Render Blueprint: Render dashboard -> New -> Blueprint -> pick this repository -> Apply.
+# It asks for DEMO_PASSWORD (the password visitors must type; any user name works).
+services:
+  - type: web
+    name: cargoledger
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /healthz
+    autoDeploy: true
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.8"
+      - key: LLM_MODE
+        value: offline
+      - key: DEMO_AUTORESTORE
+        value: "1"
+      - key: DEMO_PASSWORD
+        sync: false

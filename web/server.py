@@ -287,7 +287,7 @@ def main():
 
     url = f"http://localhost:{config.PORT}"
     print(f"CargoLedger on {url}  ·  AI: {mode_label()}")
-    if not config.ON_RAILWAY:
+    if not config.HOSTED:
         threading.Timer(1.5, lambda: webbrowser.open(url)).start()
     uvicorn.run(app, host=config.HOST, port=config.PORT, log_level="warning")
 
